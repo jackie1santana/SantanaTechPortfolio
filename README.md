@@ -39,3 +39,11 @@ I initially experimented with parcel bundler, but encountered challenges with PD
 
 #### Hosting
 The portfolio is hosted on a Linode server, offering reliable performance and scalability.
+
+### Firebase contact inbox
+
+The live [Classic Parallax portfolio](https://jackiesantana.net/) posts its contact form to `POST /api/contact`. The server writes to **Cloud Firestore**, project `devportfolio-may-2020`, collection `portfolioContact`. The form does not expose a Firebase Admin credential to browsers or use a browser Firebase configuration.
+
+**Owner access:** Open the [Firebase Console](https://console.firebase.google.com/project/devportfolio-may-2020/firestore) and sign in with a Google account that has access to this project. Open **Firestore Database → Data → portfolioContact** to see contact messages. Account access is managed through Google Cloud IAM; there is no separate login stored in this repository.
+
+**Server setup:** Keep Firebase Admin authentication outside Git. For new or migrated deployments, prefer [Application Default Credentials](https://firebase.google.com/docs/admin/setup#initialize_the_sdk_in_non-google_environments). If the server must use a service-account file, provision it through a secret manager or a protected file outside the checkout and use `GOOGLE_APPLICATION_CREDENTIALS` (a file path, not the key itself). The legacy Firebase initializer must be updated to use ADC before this replacement can take effect. Do not commit passwords, private keys, service-account JSON, or local environment files. Keep Firestore client access to contact messages disabled.
